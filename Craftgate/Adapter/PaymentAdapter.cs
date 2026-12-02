@@ -761,7 +761,12 @@ namespace Craftgate.Adapter
 
         public bool Is3DSecureCallbackVerified(string threeDSecureCallbackKey, Dictionary<string, string> parameters)
         {
-            string hash = parameters["hash"];
+            string hash;
+            if (threeDSecureCallbackKey == null || parameters == null || !parameters.TryGetValue("hash", out hash) || hash == null)
+            {
+                return false;
+            }
+
             string hashString = new StringBuilder(threeDSecureCallbackKey)
                 .Append("###")
                 .Append(extractValue("status", parameters))
@@ -778,7 +783,8 @@ namespace Craftgate.Adapter
                 .ToString();
 
             string hashed = HashGenerator.GenerateHash(hashString);
-            return hash.Equals(hashed);
+            // Constant time comparison so the hash cannot be guessed by measuring response times.
+            return HashGenerator.ConstantTimeEquals(hashed, hash);
         }
 
         private string extractValue(string key, Dictionary<string, string> parameters)

@@ -19,7 +19,8 @@ namespace Craftgate.Adapter
             string data = webhookData.EventType.ToString() + webhookData.EventTimestamp.ToString() +
                           webhookData.Status.ToString() + webhookData.PayloadId.ToString();
             string signature = HashGenerator.GenerateWebhookSignature(merchantHookKey, data);
-            return signature == incomingSignature;
+            // Constant time comparison so the signature cannot be guessed by measuring response times.
+            return HashGenerator.ConstantTimeEquals(signature, incomingSignature);
         }
     }
 }

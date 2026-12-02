@@ -11,6 +11,9 @@ on:
         type: boolean
         default: true
 
+permissions:
+  contents: read
+
 jobs:
   pack:
     name: Release Library
@@ -23,15 +26,15 @@ jobs:
       net45SdkUrl: 'https://www.nuget.org/api/v2/package/Microsoft.NETFramework.ReferenceAssemblies.net45/1.0.3'
       sdkSystemPath: 'C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - name: Ensure branch context
+      - name: Ensure master branch
         shell: bash
         run: |
-          if [[ "${GITHUB_REF}" != refs/heads/* ]]; then
-            echo "::error::Release workflow must run against a branch ref."
+          if [[ "${GITHUB_REF}" != "refs/heads/master" ]]; then
+            echo "::error::Release workflow must run against the master branch, got '${GITHUB_REF}'."
             exit 1
           fi
 
@@ -54,7 +57,7 @@ jobs:
           Move-Item -Force -LiteralPath "${env:temp}\net45sdk\build\.NETFramework\v4.5" -Destination "${env:sdkSystemPath}"
 
       - name: Setup dotnet 3.1
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '3.1.x'
           source-url: https://api.nuget.org/v3/index.json
@@ -77,7 +80,7 @@ jobs:
           NUGET_SECRET_KEY: ${{secrets.NUGET_SECRET_KEY}}
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ env.TAG }}
           name: v${{ env.VERSION }}
