@@ -77,6 +77,25 @@ namespace Craftgate.Request.Common
             }
         }
         
+        // CryptographicOperations.FixedTimeEquals is not available on the targeted frameworks (net45, netstandard1.3/2.0).
+        public static bool ConstantTimeEquals(string expected, string actual)
+        {
+            if (expected == null || actual == null)
+            {
+                return false;
+            }
+
+            var expectedBytes = Encoding.UTF8.GetBytes(expected);
+            var actualBytes = Encoding.UTF8.GetBytes(actual);
+            var diff = expectedBytes.Length ^ actualBytes.Length;
+            for (var i = 0; i < expectedBytes.Length; i++)
+            {
+                diff |= expectedBytes[i] ^ (i < actualBytes.Length ? actualBytes[i] : 0);
+            }
+
+            return diff == 0;
+        }
+
         static string GetString(byte[] bytes)
         {
             char[] chars = new char[bytes.Length / sizeof(char)];
