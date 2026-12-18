@@ -1527,6 +1527,126 @@ namespace Samples
         }
 
         [Test]
+        public void Init_Cecabank_Bizum_Apm_Payment()
+        {
+            var additionalParams = new Dictionary<string, object>();
+            additionalParams.Add("buyerPhoneNumber", "34700000000");
+
+            var request = new InitApmPaymentRequest
+            {
+                ApmType = ApmType.CECABANK_BIZUM,
+                Price = new decimal(1.0),
+                PaidPrice = new decimal(1.0),
+                Currency = Currency.EUR,
+                PaymentGroup = PaymentGroup.LISTING_OR_SUBSCRIPTION,
+                ConversationId = "conversationId",
+                ExternalId = "externalId",
+                Items = new List<PaymentItem>
+                {
+                    new PaymentItem
+                    {
+                        Name = "Item 1",
+                        ExternalId = Guid.NewGuid().ToString(),
+                        Price = new decimal(0.40)
+                    },
+
+                    new PaymentItem
+                    {
+                        Name = "Item 2",
+                        ExternalId = Guid.NewGuid().ToString(),
+                        Price = new decimal(0.60)
+                    }
+                },
+                AdditionalParams = additionalParams
+            };
+
+            var response = _craftgateClient.Payment().InitApmPayment(request);
+            Assert.NotNull(response);
+            Assert.NotNull(response.PaymentId);
+            Assert.AreEqual(response.PaymentStatus, PaymentStatus.WAITING);
+            Assert.AreEqual(response.AdditionalAction, ApmAdditionalAction.WAIT_FOR_WEBHOOK);
+        }
+
+        [Test]
+        public void Init_Paylands_Bizum_Apm_Payment()
+        {
+            var additionalParams = new Dictionary<string, object>();
+            additionalParams.Add("buyerPhoneNumber", "34700000000");
+
+            var request = new InitApmPaymentRequest
+            {
+                ApmType = ApmType.PAYLANDS_BIZUM,
+                Price = new decimal(1.0),
+                PaidPrice = new decimal(1.0),
+                Currency = Currency.EUR,
+                PaymentGroup = PaymentGroup.LISTING_OR_SUBSCRIPTION,
+                ConversationId = "conversationId",
+                ExternalId = "externalId",
+                Items = new List<PaymentItem>
+                {
+                    new PaymentItem
+                    {
+                        Name = "Item 1",
+                        ExternalId = Guid.NewGuid().ToString(),
+                        Price = new decimal(0.40)
+                    },
+
+                    new PaymentItem
+                    {
+                        Name = "Item 2",
+                        ExternalId = Guid.NewGuid().ToString(),
+                        Price = new decimal(0.60)
+                    }
+                },
+                AdditionalParams = additionalParams
+            };
+
+            var response = _craftgateClient.Payment().InitApmPayment(request);
+            Assert.NotNull(response);
+            Assert.NotNull(response.PaymentId);
+            Assert.AreEqual(response.PaymentStatus, PaymentStatus.WAITING);
+            Assert.AreEqual(response.AdditionalAction, ApmAdditionalAction.WAIT_FOR_WEBHOOK);
+        }
+
+        [Test]
+        public void Init_Isbank_Ideal_Apm_Payment()
+        {
+            var request = new InitApmPaymentRequest
+            {
+                ApmType = ApmType.ISBANK_IDEAL,
+                Price = new decimal(1.0),
+                PaidPrice = new decimal(1.0),
+                Currency = Currency.EUR,
+                PaymentGroup = PaymentGroup.LISTING_OR_SUBSCRIPTION,
+                ConversationId = "conversationId",
+                ExternalId = "externalId",
+                CallbackUrl = "https://www.your-website.com/craftgate-apm-callback",
+                Items = new List<PaymentItem>
+                {
+                    new PaymentItem
+                    {
+                        Name = "Item 1",
+                        ExternalId = Guid.NewGuid().ToString(),
+                        Price = new decimal(0.40)
+                    },
+
+                    new PaymentItem
+                    {
+                        Name = "Item 2",
+                        ExternalId = Guid.NewGuid().ToString(),
+                        Price = new decimal(0.60)
+                    }
+                }
+            };
+
+            var response = _craftgateClient.Payment().InitApmPayment(request);
+            Assert.NotNull(response);
+            Assert.NotNull(response.PaymentId);
+            Assert.AreEqual(response.PaymentStatus, PaymentStatus.WAITING);
+            Assert.AreEqual(response.AdditionalAction, ApmAdditionalAction.WAIT_FOR_WEBHOOK);
+        }
+
+        [Test]
         public void Init_Paycell_DCB_Apm_Payment()
         {
             var additionalParams = new Dictionary<string, object>();
@@ -2693,6 +2813,103 @@ namespace Samples
             var request = new InitBnplPaymentRequest
             {
                 ApmType = ApmType.TOM_FINANCE,
+                Price = new decimal(100.0),
+                PaidPrice = new decimal(100.0),
+                Currency = Currency.TRY,
+                PaymentGroup = PaymentGroup.LISTING_OR_SUBSCRIPTION,
+                ConversationId = "conversationId",
+                ApmOrderId = Guid.NewGuid().ToString(),
+                CallbackUrl = "https://www.your-website.com/craftgate-apm-callback",
+                Items = new List<PaymentItem>
+                {
+                    new PaymentItem
+                    {
+                        Name = "Item 1",
+                        ExternalId = Guid.NewGuid().ToString(),
+                        Price = new decimal(100)
+                    }
+                },
+                CartItems = new List<BnplPaymentCartItem>
+                {
+                    new BnplPaymentCartItem()
+                    {
+                        Id = "26020874",
+                        Name = "Item 1",
+                        BrandName = "26010303",
+                        UnitPrice = new decimal(100.0),
+                        Quantity = 1,
+                        Type = BnplCartItemType.OTHER
+                    }
+                },
+                AdditionalParams = additionalParams
+            };
+
+            var response = _craftgateClient.Payment().InitBnplPayment(request);
+            Assert.NotNull(response);
+            Assert.NotNull(response.PaymentId);
+            Assert.NotNull(response.RedirectUrl);
+            Assert.AreEqual(response.PaymentStatus, PaymentStatus.WAITING);
+            Assert.AreEqual(response.AdditionalAction, ApmAdditionalAction.REDIRECT_TO_URL);
+        }
+
+        [Test]
+        public void Init_Compay_Bnpl_Payment()
+        {
+            var additionalParams = new Dictionary<string, object>();
+            additionalParams.Add("buyerName", "John Doe");
+            additionalParams.Add("buyerPhoneNumber", "5551112233");
+
+            var request = new InitBnplPaymentRequest
+            {
+                ApmType = ApmType.COMPAY_BNPL,
+                Price = new decimal(100.0),
+                PaidPrice = new decimal(100.0),
+                Currency = Currency.TRY,
+                PaymentGroup = PaymentGroup.LISTING_OR_SUBSCRIPTION,
+                ConversationId = "conversationId",
+                ApmOrderId = Guid.NewGuid().ToString(),
+                CallbackUrl = "https://www.your-website.com/craftgate-apm-callback",
+                Items = new List<PaymentItem>
+                {
+                    new PaymentItem
+                    {
+                        Name = "Item 1",
+                        ExternalId = Guid.NewGuid().ToString(),
+                        Price = new decimal(100)
+                    }
+                },
+                CartItems = new List<BnplPaymentCartItem>
+                {
+                    new BnplPaymentCartItem()
+                    {
+                        Id = "26020874",
+                        Name = "Item 1",
+                        BrandName = "26010303",
+                        UnitPrice = new decimal(100.0),
+                        Quantity = 1,
+                        Type = BnplCartItemType.OTHER
+                    }
+                },
+                AdditionalParams = additionalParams
+            };
+
+            var response = _craftgateClient.Payment().InitBnplPayment(request);
+            Assert.NotNull(response);
+            Assert.NotNull(response.PaymentId);
+            Assert.AreEqual(response.PaymentStatus, PaymentStatus.WAITING);
+            Assert.AreEqual(response.AdditionalAction, ApmAdditionalAction.SHOW_HTML_CONTENT);
+        }
+
+        [Test]
+        public void Init_Payguru_Bnpl_Payment()
+        {
+            var additionalParams = new Dictionary<string, object>();
+            additionalParams.Add("buyerName", "John Doe");
+            additionalParams.Add("buyerPhoneNumber", "5551112233");
+
+            var request = new InitBnplPaymentRequest
+            {
+                ApmType = ApmType.PAYGURU,
                 Price = new decimal(100.0),
                 PaidPrice = new decimal(100.0),
                 Currency = Currency.TRY,
