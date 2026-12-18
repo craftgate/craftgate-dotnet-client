@@ -45,6 +45,8 @@ namespace Craftgate.Model
         [EnumMember(Value = "BKM_EXPRESS")] BKM_EXPRESS,
         [EnumMember(Value = "CECABANK_BIZUM")] CECABANK_BIZUM,
         [EnumMember(Value = "PAYLANDS_BIZUM")] PAYLANDS_BIZUM,
-        [EnumMember(Value = "ISBANK_IDEAL")] ISBANK_IDEAL
+        [EnumMember(Value = "ISBANK_IDEAL")] ISBANK_IDEAL,
+        [EnumMember(Value = "ISPAY_POS_APM")] ISPAY_POS_APM,
+        [EnumMember(Value = "PAYGURU")] PAYGURU
     }
 }
