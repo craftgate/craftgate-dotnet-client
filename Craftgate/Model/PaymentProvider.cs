@@ -47,7 +47,6 @@ namespace Craftgate.Model
         [EnumMember(Value = "ALBARAKA")] ALBARAKA,
         [EnumMember(Value = "OFFLINE")] OFFLINE,
         [EnumMember(Value = "VODAFONE_DCB")] VODAFONE_DCB,
-        [EnumMember(Value = "KARACA_FINANS")] KARACA_FINANS,
         [EnumMember(Value = "PAYGURU")] PAYGURU,
         [EnumMember(Value = "COMPAY_BNPL")] COMPAY_BNPL,
         [EnumMember(Value = "CECABANK_BIZUM")] CECABANK_BIZUM,
