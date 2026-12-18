@@ -23,7 +23,6 @@ namespace Craftgate.Model
         [EnumMember(Value = "AFTERPAY")] AFTERPAY,
         [EnumMember(Value = "APPLEPAY")] APPLEPAY,
         [EnumMember(Value = "GOOGLEPAY")] GOOGLEPAY,
-        [EnumMember(Value = "HEPSIPAY")] HEPSIPAY,
         [EnumMember(Value = "STRIPE")] STRIPE,
         [EnumMember(Value = "KASPI")] KASPI,
         [EnumMember(Value = "INSTANT_TRANSFER")] INSTANT_TRANSFER,
