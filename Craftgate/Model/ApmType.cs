@@ -18,9 +18,6 @@ namespace Craftgate.Model
         [EnumMember(Value = "AFTERPAY")] AFTERPAY,
         [EnumMember(Value = "APPLEPAY")] APPLEPAY,
         [EnumMember(Value = "GOOGLEPAY")] GOOGLEPAY,
-        [EnumMember(Value = "HEPSIPAY_WALLET")] HEPSIPAY_WALLET,
-        [EnumMember(Value = "HEPSIPAY_FINANCE")] HEPSIPAY_FINANCE,
-        [EnumMember(Value = "HEPSIPAY_SHOPPING_LOAN")] HEPSIPAY_SHOPPING_LOAN,
         [EnumMember(Value = "STRIPE")] STRIPE,
         [EnumMember(Value = "KASPI")] KASPI,
         [EnumMember(Value = "INSTANT_TRANSFER")] INSTANT_TRANSFER,
@@ -49,6 +46,11 @@ namespace Craftgate.Model
         [EnumMember(Value = "SETCARD_GIFT")] SETCARD_GIFT,
         [EnumMember(Value = "PAYCELL_DCB")] PAYCELL_DCB,
         [EnumMember(Value = "PAPEL")] PAPEL,
-        [EnumMember(Value = "ALBARAKA")] ALBARAKA
+        [EnumMember(Value = "ALBARAKA")] ALBARAKA,
+        [EnumMember(Value = "PAYGURU")] PAYGURU,
+        [EnumMember(Value = "COMPAY_BNPL")] COMPAY_BNPL,
+        [EnumMember(Value = "CECABANK_BIZUM")] CECABANK_BIZUM,
+        [EnumMember(Value = "PAYLANDS_BIZUM")] PAYLANDS_BIZUM,
+        [EnumMember(Value = "ISBANK_IDEAL")] ISBANK_IDEAL
     }
 }
